@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h1>Lab equipment</h1>
+<form class="row"><input name="q" value="{{q}}" placeholder="Search equipment or lab"><button>Search</button></form>
+<div class="grid">{% for i in items %}<article><h3>{{i.name}}</h3><p>{{i.lab}} · {{i.quantity}} unit(s)</p>
+{% if session.role!='admin' %}<a class="btn" href="/book/{{i.id}}">Book</a>{% endif %}</article>{% else %}<p>No equipment found.</p>{% endfor %}</div>{% endblock %}

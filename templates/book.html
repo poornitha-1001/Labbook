@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<h1>Book {{item.name}}</h1><form method="post" class="card"><input type="hidden" name="csrf" value="{{session.csrf}}">
+<label>Date<input type="date" name="day" min="{{today}}" required></label><label>Time slot<select name="slot">{% for s in slots %}<option>{{s}}</option>{% endfor %}</select></label>
+<label>Purpose<input name="purpose" required></label><button>Send request</button></form>{% endblock %}

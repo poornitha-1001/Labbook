@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LabBook</title><link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+<nav><b>LabBook</b><span><a href="/">Equipment</a>
+{% if session.role=='student' %}<a href="/mine">My bookings</a>{% elif session.role=='admin' %}<a href="/admin">Admin</a>{% endif %}
+{% if session.uid %}<a href="/logout">Logout</a>{% else %}<a href="/login">Login</a><a href="/register">Register</a>{% endif %}</span></nav>
+<main>{% for m in get_flashed_messages() %}<p class="msg">{{m}}</p>{% endfor %}{% block body %}{% endblock %}</main></html>

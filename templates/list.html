@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}<h1>{{'Booking requests' if admin else 'My bookings'}}</h1>
+<div class="wrap"><table><tr>{% if admin %}<th>Student</th>{% endif %}<th>Equipment</th><th>Date</th><th>Slot</th><th>Status</th><th>Action</th></tr>
+{% for r in rows %}<tr>{% if admin %}<td>{{r.student}} ({{r.usn}})</td>{% endif %}<td>{{r.equipment}}</td><td>{{r.day}}</td><td>{{r.slot}}</td><td><span class="tag {{r.status}}">{{r.status}}</span></td><td>
+{% if admin and r.status=='Pending' %}{% for s,l in [('Approved','Approve'),('Rejected','Reject')] %}<form method="post" action="/admin/{{r.id}}/{{s}}"><input type="hidden" name="csrf" value="{{session.csrf}}"><button>{{l}}</button></form>{% endfor %}
+{% elif not admin and r.status in ['Pending','Approved'] %}<form method="post" action="/cancel/{{r.id}}"><input type="hidden" name="csrf" value="{{session.csrf}}"><button>Cancel</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">No bookings yet.</td></tr>{% endfor %}</table></div>
+{% if admin %}<h2>Add equipment</h2><form method="post" action="/admin/equipment" class="card"><input type="hidden" name="csrf" value="{{session.csrf}}">
+<input name="name" placeholder="Name" required><input name="lab" placeholder="Lab" required><input type="number" min="1" name="quantity" placeholder="Quantity" required><button>Add</button></form>{% endif %}{% endblock %}
